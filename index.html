@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary, Love !</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tone.js for gentle ambient romantic melody -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="lock-scroll flex flex-col items-center justify-center min-h-screen px-4">
+
+    <!-- SCREEN 1: ENVELOPE -->
+    <main id="screen-1" class="screen-view screen-active relative z-10 flex flex-col items-center justify-center w-full max-w-lg text-center min-h-screen">
+        <h1 class="script-title text-4xl sm:text-5xl md:text-[3.4rem] mb-4 sm:mb-5 px-2 leading-tight">
+            Happy Anniversary, Love !
+        </h1>
+
+        <div id="envelope" class="envelope-container" role="button" tabindex="0" aria-label="Tap the envelope for the surprise">
+            <div class="envelope-base">
+                <div class="fold-left"></div>
+                <div class="fold-right"></div>
+                <div class="fold-bottom"></div>
+                <div class="fold-top"></div>
+            </div>
+
+            <button id="wax-seal-btn" type="button" class="wax-seal" aria-label="Open wax seal">
+                <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+                    <defs>
+                        <radialGradient id="waxOuter" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FFF5D6" />
+                            <stop offset="32%" stop-color="#E8C678" />
+                            <stop offset="72%" stop-color="#C2943E" />
+                            <stop offset="100%" stop-color="#875E1A" />
+                        </radialGradient>
+                        <radialGradient id="waxInner" cx="65%" cy="68%" r="70%">
+                            <stop offset="0%" stop-color="#F6DF9F" />
+                            <stop offset="55%" stop-color="#B98935" />
+                            <stop offset="100%" stop-color="#764E11" />
+                        </radialGradient>
+                    </defs>
+                    <path d="M60,7 C73,6 85,12 94,20 C103,28 112,39 113,52 C114,66 109,79 101,89 C93,99 81,109 68,112 C55,114 41,110 30,102 C19,94 10,83 8,70 C6,57 10,43 17,32 C24,21 36,11 49,8 C53,7 56,7 60,7 Z"
+                          fill="url(#waxOuter)" stroke="#FAE6AF" stroke-width="1.4" />
+                    <circle cx="60" cy="60" r="37" fill="url(#waxInner)" stroke="#FCE9B8" stroke-width="1.4" />
+                    <circle cx="60" cy="60" r="32" fill="none" stroke="#7A5213" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.65" />
+                    <path d="M60,76 C60,76 42,63 42,51.5 C42,45 47,40.5 52.5,40.5 C56.2,40.5 59,42.7 60,45.3 C61,42.7 63.8,40.5 67.5,40.5 C73,40.5 78,45 78,51.5 C78,63 60,76 60,76 Z"
+                          fill="#FFF5D9" stroke="#8C6019" stroke-width="1.2" />
+                </svg>
+            </button>
+        </div>
+
+        <p class="italic text-sm sm:text-base text-[#f8e8e8]/90 mt-3 sm:mt-4 tracking-wide">
+            tap the envelope for the surprise...
+        </p>
+    </main>
+
+    <!-- FULL-SCREEN FLOWER CANOPY -->
+    <div id="flower-canopy" aria-hidden="true"></div>
+
+    <!-- COLLIDING HEARTS CANVAS -->
+    <canvas id="colliding-hearts-canvas" aria-hidden="true"></canvas>
+
+    <!-- FLOATING CONTROLS -->
+    <div id="floating-controls" class="hidden fixed top-4 right-4 z-40 items-center gap-2">
+        <button id="music-toggle-btn" type="button" aria-label="Toggle Romantic Melody"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#4a0408]/85 border border-[#e6c378]/50 text-[#fae7c3] text-sm italic shadow-lg backdrop-blur-md hover:bg-[#66070d] active:scale-95 transition">
+            <span id="music-icon">♪</span>
+            <span id="music-label">Play Melody</span>
+        </button>
+    </div>
+
+    <!-- SCREEN 2: LOVE LETTER -->
+    <section id="screen-2" class="screen-view screen-hidden relative z-20 w-full max-w-3xl mx-auto py-12 sm:py-16 px-3 sm:px-6 flex-col items-center justify-center min-h-screen">
+        <header class="text-center mb-6 sm:mb-8 mt-4 sm:mt-0">
+            <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-[#e8c678] mb-2">Forever &amp; Always</p>
+            <h2 class="script-title text-4xl sm:text-6xl leading-tight">A Letter For You</h2>
+        </header>
+
+        <article class="parchment-card w-full max-w-2xl rounded-2xl p-7 sm:p-11 mb-8">
+            <div class="flex items-center justify-center mb-5">
+                <div class="h-px w-14 bg-gradient-to-r from-transparent to-[#c5963e]"></div>
+                <span class="mx-3 text-[#b58129] text-lg">❦</span>
+                <div class="h-px w-14 bg-gradient-to-l from-transparent to-[#c5963e]"></div>
+            </div>
+
+            <div class="flex items-center justify-between mb-4">
+                <span class="italic text-base sm:text-lg text-[#7d4e24]">My Dearest Love,</span>
+                <button id="skip-typewriter-btn" type="button" class="text-xs italic text-[#9e6b34] underline hover:text-[#5c1218] transition">
+                    Read all
+                </button>
+            </div>
+
+            <div id="letter-body" class="text-lg sm:text-xl leading-relaxed sm:leading-[1.85] text-[#3b080c] min-h-[210px] whitespace-pre-line font-normal"></div>
+
+            <div id="letter-signature" class="mt-7 pt-4 border-t border-[#c5963e]/30 flex flex-col items-end opacity-0 transition-opacity duration-1000">
+                <p class="italic text-base sm:text-lg text-[#6e3b1e]">With all my heart,</p>
+                <p class="script-title text-3xl sm:text-4xl !text-[#780707] !drop-shadow-none mt-1">Yours Truly ♥</p>
+            </div>
+        </article>
+
+        <div class="flex flex-col items-center">
+            <button id="to-screen-3-btn" type="button"
+                class="group flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#b88935] via-[#e4c175] to-[#b88935] text-[#330407] font-semibold text-base sm:text-lg tracking-wide shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:brightness-105 active:scale-95 transition">
+                <span>Lanjut ke 3 Kenangan Indah</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: 3 POLAROIDS -->
+    <section id="screen-3" class="screen-view screen-hidden relative z-20 w-full max-w-4xl mx-auto py-12 sm:py-16 px-3 sm:px-6 flex-col items-center justify-center min-h-screen">
+        <header class="text-center mb-8 mt-4 sm:mt-0">
+            <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-[#e8c678] mb-2">Captured Moments</p>
+            <h2 class="script-title text-4xl sm:text-6xl mb-2 leading-tight">Our Special Three</h2>
+            <p class="italic text-sm sm:text-base text-[#f8e8e8]/85">
+                Tap a polaroid to flip the note, or tap "+ Add Photo" to place your favorite picture
+            </p>
+        </header>
+
+        <div id="polaroid-grid-3" class="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6 w-full px-4 sm:px-0 mb-12 max-w-3xl mx-auto">
+            <!-- 3 polaroids generated via JS -->
+        </div>
+
+        <div class="flex flex-col items-center mb-8">
+            <button id="to-screen-4-btn" type="button"
+                class="group flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#b88935] via-[#e4c175] to-[#b88935] text-[#330407] font-semibold text-base sm:text-lg tracking-wide shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:brightness-105 active:scale-95 transition">
+                <span>Lanjut ke Buket Bunga</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
+        </div>
+
+        <footer class="mt-2 mb-8 flex flex-wrap items-center justify-center gap-4">
+            <button id="back-to-screen-2-btn" type="button"
+                class="flex items-center gap-2 px-6 py-3 rounded-full bg-[#4a0408]/85 border border-[#e6c378]/50 text-[#fae7c3] italic text-base shadow-lg hover:bg-[#66070d] active:scale-95 transition">
+                <span>← Back to Letter</span>
+            </button>
+        </footer>
+    </section>
+
+    <!-- SCREEN 4: BOUQUET & 1 DESEMBER 2010 -->
+    <section id="screen-4" class="screen-view screen-hidden relative z-20 w-full max-w-2xl mx-auto py-12 sm:py-16 px-3 sm:px-6 flex-col items-center justify-center min-h-screen text-center">
+        <header class="mb-4">
+            <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-[#e8c678] mb-2">Our Special Milestone</p>
+            <h2 class="script-title text-4xl sm:text-6xl mb-1 leading-tight">Forever Yours</h2>
+            <p class="italic text-sm sm:text-base text-[#f8e8e8]/90 font-medium bg-[#520404]/60 py-1.5 px-4 rounded-full border border-[#e6c378]/30 inline-block shadow-md">
+                ✨ Klik buket bunganya di bawah untuk memunculkan efek bunga-bunga kecil! ✨
+            </p>
+        </header>
+
+        <!-- Interactive Bouquet (You can replace this <img> tag with your own PNG file e.g. <img src="buket.png" alt="Buket">) -->
+        <div id="interactive-bouquet-container" class="my-4 w-64 h-64 sm:w-72 sm:h-72 mx-auto flex items-center justify-center cursor-pointer" role="button" tabindex="0" aria-label="Tap bouquet for mini flowers">
+            <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible">
+                <path d="M70,130 C70,130 85,170 100,180 C115,170 130,130 130,130 Z" fill="#9e1627" stroke="#e6c378" stroke-width="2" />
+                <path d="M78,140 C90,150 110,150 122,140" fill="none" stroke="#e6c378" stroke-width="3" stroke-linecap="round" />
+                <path d="M100,130 L80,90" stroke="#255934" stroke-width="3" stroke-linecap="round" />
+                <path d="M100,130 L100,75" stroke="#255934" stroke-width="3" stroke-linecap="round" />
+                <path d="M100,130 L120,90" stroke="#255934" stroke-width="3" stroke-linecap="round" />
+                <path d="M85,110 C70,105 60,90 65,80 C70,95 80,105 85,110 Z" fill="#2E6B3E" />
+                <path d="M115,110 C130,105 140,90 135,80 C130,95 120,105 115,110 Z" fill="#2E6B3E" />
+                <circle cx="100" cy="65" r="28" fill="#D1243B" />
+                <circle cx="100" cy="65" r="18" fill="#F25C70" />
+                <circle cx="100" cy="65" r="8" fill="#FFE08A" />
+                <circle cx="72" cy="78" r="24" fill="#C91832" />
+                <circle cx="72" cy="78" r="15" fill="#FF6B81" />
+                <circle cx="72" cy="78" r="6" fill="#FFE08A" />
+                <circle cx="128" cy="78" r="24" fill="#B81428" />
+                <circle cx="128" cy="78" r="15" fill="#E6324B" />
+                <circle cx="128" cy="78" r="6" fill="#FFE08A" />
+                <circle cx="86" cy="48" r="22" fill="#E05A7A" />
+                <circle cx="86" cy="48" r="12" fill="#FFB8C9" />
+                <circle cx="114" cy="48" r="22" fill="#F4A4B8" />
+                <circle cx="114" cy="48" r="12" fill="#FFF0F4" />
+            </svg>
+        </div>
+
+        <!-- Date Inscription -->
+        <div class="mt-2 mb-6">
+            <div class="inline-block px-8 py-4 rounded-2xl parchment-card border border-[#e6c378]/60 shadow-xl">
+                <p class="uppercase tracking-[0.3em] text-xs text-[#b88935] mb-1">Since That Special Day</p>
+                <p class="script-title text-4xl sm:text-5xl !text-[#780707] !drop-shadow-none">1 Desember 2010</p>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <footer class="flex flex-wrap items-center justify-center gap-4 mt-2 mb-8">
+            <button id="back-to-screen-3-btn" type="button"
+                class="flex items-center gap-2 px-6 py-3 rounded-full bg-[#4a0408]/85 border border-[#e6c378]/50 text-[#fae7c3] italic text-base shadow-lg hover:bg-[#66070d] active:scale-95 transition">
+                <span>← Back to 3 Photos</span>
+            </button>
+
+            <button id="to-screen-5-btn" type="button"
+                class="group flex items-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-[#b88935] via-[#e4c175] to-[#b88935] text-[#330407] font-semibold text-base tracking-wide shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:brightness-105 active:scale-95 transition">
+                <span>Lanjut ke 6 Kenangan Hubungan</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
+        </footer>
+    </section>
+
+    <!-- SCREEN 5: 6 POLAROIDS & TIMELINE -->
+    <section id="screen-5" class="screen-view screen-hidden relative z-20 w-full max-w-4xl mx-auto py-12 px-3 sm:px-6 flex-col items-center justify-center">
+        <header class="text-center mb-6 mt-4 sm:mt-0">
+            <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-[#e8c678] mb-2">Our Chapters</p>
+            <h2 class="script-title text-4xl sm:text-6xl mb-2 leading-tight">The Chapters of Us</h2>
+            <p class="italic text-sm sm:text-base text-[#f8e8e8]/85">
+                6 precious milestones of how much I cherish you
+            </p>
+        </header>
+
+        <div id="polaroid-grid-6" class="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full px-4 sm:px-0 mb-8">
+            <!-- 6 polaroids generated via JS -->
+        </div>
+
+        <footer class="mt-2 mb-6 flex flex-wrap items-center justify-center gap-4">
+            <button id="back-to-screen-4-btn" type="button"
+                class="flex items-center gap-2 px-6 py-3 rounded-full bg-[#4a0408]/85 border border-[#e6c378]/50 text-[#fae7c3] italic text-base shadow-lg hover:bg-[#66070d] active:scale-95 transition">
+                <span>← Back to Bouquet</span>
+            </button>
+
+            <button id="replay-from-5-btn" type="button"
+                class="group flex items-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-[#b88935] via-[#e4c175] to-[#b88935] text-[#330407] font-semibold text-base tracking-wide shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:brightness-105 active:scale-95 transition">
+                <svg class="w-5 h-5 transition-transform duration-500 group-hover:-rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Replay Surprise</span>
+            </button>
+        </footer>
+    </section>
+
+    <!-- Hidden file input for uploading custom photos -->
+    <input type="file" id="polaroid-file-input" accept="image/*" class="hidden" />
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
